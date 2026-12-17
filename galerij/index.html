@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fotogalerij — Mhilbrink</title>
+  <meta name="description" content="Bekijk recente klussen en projecten van Marco Hilbrink Klussenbedrijf Apeldoorn: zolderverbouwing, toiletrenovatie, tegelwerk, overkapping en houtrotherstel.">
+  <meta name="author" content="Marco Hilbrink">
+  <link rel="canonical" href="https://mhilbrink.nl/galerij/">
+  <link rel="icon" href="/images/favicon.ico">
+
+  <link rel="stylesheet" href="/plugins/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/plugins/ionicons/ionicons.min.css">
+  <link rel="stylesheet" href="/plugins/animate-css/animate.css">
+  <link rel="stylesheet" href="/css/style.min.css" media="screen">
+  <style>
+    #gallery-section {
+      padding: 70px 0 50px;
+    }
+    .gallery-card {
+      background: #fff;
+      border: 1px solid #eaeaea;
+      overflow: hidden;
+      height: 100%;
+      transition: transform .2s ease, box-shadow .2s ease;
+      cursor: pointer;
+    }
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .09);
+    }
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #f4f4f4;
+    }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s ease;
+    }
+    .gallery-card:hover .gallery-thumb img {
+      transform: scale(1.04);
+    }
+    .gallery-caption {
+      padding: 16px 18px;
+    }
+    .gallery-caption h4 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #196546;
+      text-transform: uppercase;
+    }
+    .gallery-caption p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #666;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, .9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.is-open {
+      display: flex;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: 1000px;
+      max-height: 90vh;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 2px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+    }
+    .lightbox-text {
+      color: #fff;
+      margin-top: 14px;
+    }
+    .lightbox-text h4 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+    .lightbox-text p {
+      margin: 0;
+      font-size: 14px;
+      color: #ddd;
+    }
+    .lightbox-btn {
+      position: fixed;
+      background: rgba(25, 101, 70, .85);
+      color: #fff;
+      border: 0;
+      width: 46px;
+      height: 46px;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s ease;
+    }
+    .lightbox-btn:hover {
+      background: #196546;
+    }
+    .lightbox-close { top: 20px; right: 20px; }
+    .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 576px) {
+      .lightbox-prev { left: 8px; }
+      .lightbox-next { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar animated-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" href="/">
+              <img src="/images/logo1.png" alt="Mhilbrink" width="120" height="120">
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
+              aria-controls="navigation" aria-expanded="false" aria-label="Menu openen">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navigation">
+              <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/about/">Over mij</a></li>
+                <li class="nav-item"><a class="nav-link" href="/galerij/">Fotogalerij</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contact/">Contact</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="global-page-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="block">
+            <h2>Fotogalerij</h2>
+            <ol class="breadcrumb list-inline text-center">
+              <li class="list-inline-item">
+                <a href="/"><i class="ion-ios-home"></i> Home &nbsp;&nbsp;/</a>
+              </li>
+              <li class="active list-inline-item">Fotogalerij</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2 class="title wow fadeInDown" data-wow-delay=".2s">Recente projecten</h2>
+        <p class="wow fadeInDown" data-wow-delay=".3s">Een greep uit uitgevoerde klussen in en rondom huis. Klik op een foto om deze groot te bekijken.</p>
+      </div>
+
+      <div class="row">
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <article class="gallery-card" data-index="0">
+            <div class="gallery-thumb">
+              <img src="/images/galerij/zolderverbouwing-schuifdeur-eindresultaat.jpg" alt="Zolderverbouwing met zwarte schuifdeur en vlieringtrap" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <h4>Zolderverbouwing — resultaat</h4>
+              <p>Complete zolderkamer met schuifdeur op rails, vliering en houten trap op maat.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <article class="gallery-card" data-index="1">
+            <div class="gallery-thumb">
+              <img src="/images/galerij/zolderverbouwing-houten-frame-vliering.jpg" alt="Opbouw houten frame en vliering op zolder" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <h4>Zolderverbouwing — opbouw</h4>
+              <p>Houten regelwerk voor tussenwand en vliering met laser uitgelijnd.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <article class="gallery-card" data-index="2">
+            <div class="gallery-thumb">
+              <img src="/images/galerij/toiletrenovatie-zwevend-toilet-resultaat.jpg" alt="Gerenoveerd zwevend toilet met nieuw tegelwerk" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <h4>Toiletrenovatie — resultaat</h4>
+              <p>Zwevend toilet strak afgewerkt met wand- en vloertegels en messing drukplaat.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <article class="gallery-card" data-index="3">
+            <div class="gallery-thumb">
+              <img src="/images/galerij/toiletrenovatie-inbouwreservoir-leidingwerk.jpg" alt="Plaatsen inbouwreservoir en leidingwerk bij toiletrenovatie" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <h4>Toiletrenovatie — opbouw</h4>
+              <p>Plaatsing van inbouwreservoir, afvoer en nieuw waterleidingwerk.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <article class="gallery-card" data-index="4">
+            <div class="gallery-thumb">
+              <img src="/images/galerij/keuken-achterwand-groene-tegels-voegen.jpg" alt="Voegen van groene handvormtegels in de keuken" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <h4>Keuken achterwand — voegen</h4>
+              <p>Afwerking en voegwerk van handvormtegels onder de afzuigkap.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <article class="gallery-card" data-index="5">
+            <div class="gallery-thumb">
+              <img src="/images/galerij/keuken-achterwand-handvormtegels-zetten.jpg" alt="Zetten van groene handvormtegels op keukenachterwand" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <h4>Keuken achterwand — tegelwerk</h4>
+              <p>Strak tegelwerk met nette uitsparingen voor stopcontacten.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <article class="gallery-card" data-index="6">
+            <div class="gallery-thumb">
+              <img src="/images/galerij/keuken-koof-gipsplaten-afwerken.jpg" alt="Afwerken van keukenkoof met gipsplaten" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <h4>Keukenkoof — gipsplaten</h4>
+              <p>Strak waterpas afgewerkte koof, klaar voor stucwerk en schilderwerk.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <article class="gallery-card" data-index="7">
+            <div class="gallery-thumb">
+              <img src="/images/galerij/keuken-koof-houten-frame-afzuiging.jpg" alt="Houten frame rond afzuigkanaal in de keuken" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <h4>Keukenkoof — constructie</h4>
+              <p>Houten frame op maat rondom het afzuigkanaal in de keuken.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <article class="gallery-card" data-index="8">
+            <div class="gallery-thumb">
+              <img src="/images/galerij/houten-overkapping-op-maat.jpg" alt="Houten overkapping op maat in de tuin" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <h4>Houten overkapping</h4>
+              <p>Robuuste tuinoverkapping op maat met schoren en nette boeiboordafwerking.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <article class="gallery-card" data-index="9">
+            <div class="gallery-thumb">
+              <img src="/images/galerij/houtrot-herstel-boeiboord-erker.jpg" alt="Vernieuwd hardhouten boeiboord bij jaren-30 erker" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <h4>Houtrotherstel erker</h4>
+              <p>Vernieuwd houten boeiboord passend bij een klassieke jaren-30 erker.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto vergroot">
+    <button class="lightbox-btn lightbox-close" id="lb-close" aria-label="Sluiten">&times;</button>
+    <button class="lightbox-btn lightbox-prev" id="lb-prev" aria-label="Vorige foto">&#8249;</button>
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="">
+      <div class="lightbox-text">
+        <h4 id="lb-title"></h4>
+        <p id="lb-desc"></p>
+      </div>
+    </div>
+    <button class="lightbox-btn lightbox-next" id="lb-next" aria-label="Volgende foto">&#8250;</button>
+  </div>
+
+  <section id="call-to-action">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="block">
+            <h2 class="title wow fadeInDown" data-wow-delay=".3s" data-wow-duration="500ms">DUS WAT DENKT U?</h2>
+            <p class="wow fadeInDown" data-wow-delay=".5s" data-wow-duration="500ms">
+              Zullen we er samen een mooi project van maken?
+            </p>
+            <a href="/contact/" class="btn btn-default btn-contact wow fadeInDown"
+              data-wow-delay=".7s" data-wow-duration="500ms">Ga naar het contactformulier</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="row content-justify-between">
+        <div class="col-md-6 col-12">
+          <ul class="social text-center text-md-right text-lg-right">
+            <li><a href="https://instagram.com/m_hilbrink" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="ion-social-instagram"></i></a></li>
+            <li><a href="https://linkedin.com/in/m-hilbrink" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ion-social-linkedin"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/plugins/jquery/jquery.min.js"></script>
+  <script src="/plugins/bootstrap/bootstrap.min.js"></script>
+  <script src="/plugins/wow-js/wow.min.js"></script>
+  <script src="/js/script.min.js"></script>
+  <script>
+    (function () {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.gallery-card'));
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbTitle = document.getElementById('lb-title');
+      var lbDesc = document.getElementById('lb-desc');
+      var current = 0;
+
+      function show(idx) {
+        current = (idx + cards.length) % cards.length;
+        var card = cards[current];
+        var img = card.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = card.querySelector('h4').textContent;
+        lbDesc.textContent = card.querySelector('p').textContent;
+        lb.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        lb.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach(function (card, idx) {
+        card.addEventListener('click', function () { show(idx); });
+      });
+
+      document.getElementById('lb-close').addEventListener('click', close);
+      document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(current - 1); });
+      document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(current + 1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
